@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Michael Octova Kambey — Jr. Fullstack Developer</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans (judul) & Inter (isi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================================================
+       1. PENGATURAN WARNA & FONT DASAR
+       ===================================================== */
+    :root {
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --primary-soft: #EFF6FF;
+      --primary-soft-text: #1D4ED8;
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --border: #E2E8F0;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    body.dark {
+      --primary: #3B82F6;
+      --primary-hover: #60A5FA;
+      --primary-soft: #1E3A8A;
+      --primary-soft-text: #DBEAFE;
+      --bg-page: #0F172A;
+      --bg-card: #1E293B;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border: #334155;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      line-height: 1.2;
+      color: var(--text-main);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid rgba(37, 99, 235, 0.35);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 64px 0;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      max-width: 620px;
+    }
+
+    /* =====================================================
+       2. HERO SECTION (SPLIT + FOTO)
+       ===================================================== */
+    .hero {
+      padding-top: 72px;
+      padding-bottom: 72px;
+    }
+
+    .hero-topbar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 20px;
+    }
+
+    .theme-toggle {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--primary);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--primary-soft);
+      color: var(--primary-soft-text);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      margin-bottom: 16px;
+    }
+
+    .hero-name {
+      font-size: 2.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .hero-role {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    .hero-tagline {
+      font-size: 1.0625rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--primary);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 12px 24px;
+      border-radius: var(--radius-md);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 12px 24px;
+      border-radius: var(--radius-md);
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .hero-photo-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-photo {
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background-color: var(--bg-card);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* =====================================================
+       3. ABOUT SECTION
+       ===================================================== */
+    .about-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .about-text {
+      color: var(--text-muted);
+      font-size: 1.03rem;
+      max-width: 760px;
+    }
+
+    /* =====================================================
+       4. SKILLS SECTION (TAG PER KATEGORI)
+       ===================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .skill-group {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .skill-group h3 {
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      background-color: var(--primary-soft);
+      color: var(--primary-soft-text);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 9999px;
+    }
+
+    /* =====================================================
+       5. PROJECTS SECTION (GRID 3 KARTU)
+       ===================================================== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .project-title {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .project-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+      flex-grow: 1;
+    }
+
+    .project-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .stack-pill {
+      background-color: var(--bg-page);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 9999px;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .project-link:hover {
+      color: var(--primary-hover);
+      text-decoration: underline;
+    }
+
+    /* =====================================================
+       6. CONTACT SECTION
+       ===================================================== */
+    .contact-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+      gap: 36px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-left {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .contact-info {
+      max-width: 520px;
+    }
+
+    .contact-info p {
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 104px;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .form-group input.input-invalid,
+    .form-group textarea.input-invalid {
+      border-color: #DC2626;
+    }
+
+    body.dark .form-group input.input-invalid,
+    body.dark .form-group textarea.input-invalid {
+      border-color: #F87171;
+    }
+
+    .field-error {
+      color: #DC2626;
+      font-size: 0.84rem;
+      margin-top: 5px;
+      min-height: 1.15em;
+    }
+
+    body.dark .field-error {
+      color: #F87171;
+    }
+
+    .btn-submit {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      width: 100%;
+    }
+
+    /* =====================================================
+       7. RESPONSIF (1 KOLOM DI HP)
+       ===================================================== */
+    @media (max-width: 768px) {
+      section {
+        padding: 44px 0;
+      }
+
+      .hero {
+        padding-top: 40px;
+        padding-bottom: 44px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        text-align: center;
+      }
+
+      /* Foto tampil di atas teks saat dibuka di HP */
+      .hero-photo-wrap {
+        order: -1;
+      }
+
+      .hero-photo {
+        max-width: 220px;
+      }
+
+      .hero-name {
+        font-size: 2rem;
+      }
+
+      .hero-tagline {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .skills-grid,
+      .projects-grid,
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+
+      .about-card,
+      .contact-card {
+        padding: 24px;
+      }
+
+      .contact-actions {
+        width: 100%;
+      }
+
+      .contact-actions a {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+    <!-- =====================================================
+         SECTION 1: HERO (SPLIT + FOTO)
+         ===================================================== -->
+    <section class="hero" id="hero">
+      <div class="container hero-topbar">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
+          🌙 Dark Mode
+        </button>
+      </div>
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">S1 Teknologi Informasi</span>
+          <h1 class="hero-name">Michael Octova Kambey</h1>
+          <p class="hero-role">Jr. Fullstack Developer</p>
+          <p class="hero-tagline">
+            Membangun aplikasi web yang rapi, responsif, dan fungsional untuk kebutuhan bisnis maupun tim digital.
+          </p>
+          <a href="#projects" class="btn-primary">Lihat Project</a>
+        </div>
+
+        <div class="hero-photo-wrap">
+          <!--
+            GANTI FOTO:
+            Simpan foto profil kamu di folder yang sama (misal: "foto.jpg"),
+            lalu ganti isi src="..." di bawah menjadi src="foto.jpg".
+            Saat ini menggunakan gambar placeholder SVG bawaan agar langsung tampil rapi.
+          -->
+          <img
+            class="hero-photo"
+            src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Crect width='320' height='320' fill='%23EFF6FF'/%3E%3Ccircle cx='160' cy='122' r='52' fill='%2393C5FD'/%3E%3Cpath d='M68 286c0-50 41-86 92-86s92 36 92 86' fill='%232563EB'/%3E%3C/svg%3E"
+            alt="Foto profil Michael Octova Kambey"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECTION 2: ABOUT (CERITA SINGKAT)
+         ===================================================== -->
+    <section id="about">
+      <div class="container">
+        <div class="about-card">
+          <h2 class="section-title">Tentang Saya</h2>
+          <p class="about-text">
+            Saya Michael Octova Kambey, lulusan S1 Teknologi Informasi yang antusias mengembangkan aplikasi web dari sisi tampilan (frontend) hingga pengelolaan data (backend). Saya terbiasa membangun antarmuka yang bersih, responsif di berbagai ukuran layar, serta menyusun logika program dan database yang terstruktur. Saat ini saya terbuka untuk peluang kerja penuh waktu sebagai Junior Web Developer maupun kolaborasi proyek web.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECTION 3: SKILLS (TAG PER KATEGORI)
+         ===================================================== -->
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title">Skills</h2>
+        <p class="section-subtitle">
+          Teknologi dan tools yang saya gunakan dalam pengembangan aplikasi web.
+        </p>
+
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3>Frontend</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">HTML5</span>
+              <span class="skill-tag">CSS3</span>
+              <span class="skill-tag">JavaScript</span>
+              <span class="skill-tag">Responsive Web</span>
+              <span class="skill-tag">Bootstrap</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3>Backend</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">PHP</span>
+              <span class="skill-tag">Laravel</span>
+              <span class="skill-tag">Node.js</span>
+              <span class="skill-tag">REST API</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3>Database &amp; Tools</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">MySQL</span>
+              <span class="skill-tag">Git &amp; GitHub</span>
+              <span class="skill-tag">VS Code</span>
+              <span class="skill-tag">Postman</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECTION 4: PROJECTS (GRID 3 KARTU DARI ARRAY JS)
+         ===================================================== -->
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <p class="section-subtitle">
+          Pilihan proyek yang pernah saya kerjakan.
+        </p>
+
+        <!-- Kartu proyek akan diisi otomatis oleh JavaScript di bawah -->
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECTION 5: CONTACT (WHATSAPP + LINKEDIN + FORM)
+         ===================================================== -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-left">
+            <div class="contact-info">
+              <h2 class="section-title">Contact</h2>
+              <p>
+                Tertarik berdiskusi atau mengundang saya untuk tahap interview? Silakan hubungi saya langsung melalui WhatsApp, LinkedIn, atau kirim pesan lewat form di samping.
+              </p>
+            </div>
+
+            <div class="contact-actions">
+              <a
+                href="https://wa.me/6282199874470?text=Halo%20Michael%2C%20saya%20tertarik%20membahas%20peluang%20kerja%20Junior%20Web%20Developer."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary"
+              >
+                Chat via WhatsApp
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/michael-kambey-363953456"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline"
+              >
+                LinkedIn Profile
+              </a>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="form-group">
+              <label for="sender-name">Nama</label>
+              <input
+                type="text"
+                id="sender-name"
+                name="name"
+                placeholder="Masukkan nama Anda"
+                autocomplete="name"
+              >
+              <p class="field-error" id="name-error" aria-live="polite"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="sender-message">Pesan</label>
+              <textarea
+                id="sender-message"
+                name="message"
+                placeholder="Tulis pesan atau detail undangan interview..."
+              ></textarea>
+              <p class="field-error" id="message-error" aria-live="polite"></p>
+            </div>
+
+            <button type="submit" class="btn-primary btn-submit">
+              Kirim ke WhatsApp
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* =====================================================
+       DATA PROJECT (ARRAY OF OBJECTS - STRUKTUR SIAP GITHUB API)
+       Field mengikuti format GitHub REST API (/users/:username/repos):
+       name, description, language, topics, html_url.
+       Ganti isi di bawah dengan data proyek asli kamu.
+       ===================================================== */
+    const projects = [
+      {
+        name: "Aplikasi Catatan & Tugas Harian",
+        description: "Aplikasi web sederhana untuk mencatat, menandai selesai, dan memfilter daftar tugas harian dengan penyimpanan lokal di browser.",
+        language: "JavaScript",
+        topics: ["HTML5", "CSS3", "JavaScript", "LocalStorage"],
+        html_url: "https://github.com/Michael-octova-kambey/todo-list-web"
+      },
+      {
+        name: "Website Katalog Produk UMKM",
+        description: "Halaman katalog produk responsif yang dilengkapi fitur pencarian kategori dan tombol pemesanan langsung menuju WhatsApp.",
+        language: "JavaScript",
+        topics: ["HTML5", "CSS3", "JavaScript", "Responsive Web"],
+        html_url: "https://github.com/Michael-octova-kambey/katalog-produk-umkm"
+      },
+      {
+        name: "Sistem Informasi Data Mahasiswa",
+        description: "Aplikasi web CRUD sederhana untuk menambah, mengubah, mencari, dan menghapus data mahasiswa beserta pengelolaan database MySQL.",
+        language: "PHP",
+        topics: ["PHP", "MySQL", "Bootstrap", "CRUD"],
+        html_url: "https://github.com/Michael-octova-kambey/sistem-data-mahasiswa"
+      }
+    ];
+
+    /* =====================================================
+       1 FUNGSI RENDER CARD (KOMPATIBEL DENGAN GITHUB API)
+       ===================================================== */
+    function renderCard(project) {
+      const card = document.createElement("article");
+      card.className = "project-card";
+
+      const title = document.createElement("h3");
+      title.className = "project-title";
+      title.textContent = project.name || project.title || "Untitled Project";
+
+      const desc = document.createElement("p");
+      desc.className = "project-desc";
+      desc.textContent = project.description || "Belum ada deskripsi proyek.";
+
+      const stackList = Array.isArray(project.topics) && project.topics.length > 0
+        ? project.topics
+        : (project.language
+          ? [project.language]
+          : (Array.isArray(project.stack) ? project.stack : []));
+
+      const stackWrap = document.createElement("div");
+      stackWrap.className = "project-stack";
+      stackList.forEach((tech) => {
+        const pill = document.createElement("span");
+        pill.className = "stack-pill";
+        pill.textContent = tech;
+        stackWrap.appendChild(pill);
+      });
+
+      const link = document.createElement("a");
+      link.className = "project-link";
+      link.href = project.html_url || project.link || "#";
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Lihat Detail →";
+
+      card.append(title, desc, stackWrap, link);
+      return card;
+    }
+
+    function renderProjects(projectList) {
+      const projectsGrid = document.getElementById("projects-grid");
+      projectsGrid.innerHTML = "";
+      projectList.forEach((project) => {
+        projectsGrid.appendChild(renderCard(project));
+      });
+    }
+
+    // Tampilkan data project awal
+    renderProjects(projects);
+
+    /*
+      CONTOH INTEGRASI GITHUB API NANTI:
+      fetch("https://api.github.com/users/Michael-octova-kambey/repos?sort=updated&per_page=3")
+        .then((res) => res.json())
+        .then((repos) => renderProjects(repos));
+    */
+
+    /* =====================================================
+       DARK MODE TOGGLE + LOCALSTORAGE
+       ===================================================== */
+    const themeToggle = document.getElementById("theme-toggle");
+    const THEME_KEY = "cv-theme";
+
+    function applyTheme(isDark) {
+      document.body.classList.toggle("dark", isDark);
+      themeToggle.textContent = isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+    }
+
+    const savedTheme = localStorage.getItem(THEME_KEY);
+    applyTheme(savedTheme === "dark");
+
+    themeToggle.addEventListener("click", () => {
+      const isDark = !document.body.classList.contains("dark");
+      applyTheme(isDark);
+      localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+    });
+
+    /* =====================================================
+       FORM CONTACT KE WHATSAPP
+       ===================================================== */
+    const contactForm = document.getElementById("contact-form");
+    const senderNameInput = document.getElementById("sender-name");
+    const senderMessageInput = document.getElementById("sender-message");
+    const nameError = document.getElementById("name-error");
+    const messageError = document.getElementById("message-error");
+
+    function setFieldError(inputEl, errorEl, errorText) {
+      errorEl.textContent = errorText;
+      inputEl.classList.toggle("input-invalid", Boolean(errorText));
+    }
+
+    senderNameInput.addEventListener("input", () => {
+      if (senderNameInput.value.trim()) {
+        setFieldError(senderNameInput, nameError, "");
+      }
+    });
+
+    senderMessageInput.addEventListener("input", () => {
+      if (senderMessageInput.value.trim()) {
+        setFieldError(senderMessageInput, messageError, "");
+      }
+    });
+
+    contactForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const nameValue = senderNameInput.value.trim();
+      const messageValue = senderMessageInput.value.trim();
+      let hasError = false;
+
+      if (!nameValue) {
+        setFieldError(senderNameInput, nameError, "Nama tidak boleh kosong.");
+        hasError = true;
+      } else {
+        setFieldError(senderNameInput, nameError, "");
+      }
+
+      if (!messageValue) {
+        setFieldError(senderMessageInput, messageError, "Pesan tidak boleh kosong.");
+        hasError = true;
+      } else {
+        setFieldError(senderMessageInput, messageError, "");
+      }
+
+      if (hasError) {
+        const firstInvalid = !nameValue ? senderNameInput : senderMessageInput;
+        firstInvalid.focus();
+        return;
+      }
+
+      const text = `Halo, saya Michael Octova Kambey. ${messageValue}`;
+      const encodedText = encodeURIComponent(text);
+      const whatsappUrl = `https://wa.me/6282199874470?text=${encodedText}`;
+
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
