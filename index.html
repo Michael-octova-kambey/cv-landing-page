@@ -285,7 +285,7 @@
        ===================================================== */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 24px;
     }
 
@@ -701,6 +701,14 @@
        name, description, language, topics, html_url.
        Ganti isi di bawah dengan data proyek asli kamu.
        ===================================================== */
+    const featuredCatalogProject = {
+      name: "Katalog Produk Interaktif (Rona Beauty)",
+      description: "Katalog produk responsif berbasis React yang mengambil data dari REST API dengan fitur pencarian judul, filter merek, harga Rupiah, dan pemesanan WhatsApp.",
+      language: "JavaScript",
+      topics: ["React", "REST API"],
+      html_url: "../dapurkarsa/katalog.html"
+    };
+
     const projects = [
       {
         name: "Aplikasi Catatan & Tugas Harian",
@@ -722,7 +730,8 @@
         language: "PHP",
         topics: ["PHP", "MySQL", "Bootstrap", "CRUD"],
         html_url: "https://github.com/Michael-octova-kambey/sistem-data-mahasiswa"
-      }
+      },
+      featuredCatalogProject
     ];
 
     /* =====================================================
@@ -738,7 +747,11 @@
 
       const desc = document.createElement("p");
       desc.className = "project-desc";
-      desc.textContent = project.description || "Belum ada deskripsi proyek.";
+      const rawDesc = typeof project.description === "string" ? project.description.trim() : "";
+      desc.textContent =
+        rawDesc && rawDesc.toLowerCase() !== "null"
+          ? rawDesc
+          : "Belum ada deskripsi proyek.";
 
       const stackList = Array.isArray(project.topics) && project.topics.length > 0
         ? project.topics
@@ -757,9 +770,12 @@
 
       const link = document.createElement("a");
       link.className = "project-link";
-      link.href = project.html_url || project.link || "#";
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
+      const targetUrl = project.html_url || project.link || "#";
+      link.href = targetUrl;
+      if (targetUrl.startsWith("http")) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
       link.textContent = "Lihat Detail →";
 
       card.append(title, desc, stackWrap, link);
@@ -774,15 +790,40 @@
       });
     }
 
-    // Tampilkan data project awal
+    // Tampilkan data project awal sambil mengambil data terbaru dari GitHub API
     renderProjects(projects);
 
-    /*
-      CONTOH INTEGRASI GITHUB API NANTI:
-      fetch("https://api.github.com/users/Michael-octova-kambey/repos?sort=updated&per_page=3")
-        .then((res) => res.json())
-        .then((repos) => renderProjects(repos));
-    */
+    async function loadGithubProjects() {
+      const GITHUB_REPOS_URL =
+        "https://api.github.com/users/Michael-octova-kambey/repos";
+
+      try {
+        const res = await fetch(GITHUB_REPOS_URL);
+        if (!res.ok) {
+          throw new Error(`GitHub API error: ${res.status}`);
+        }
+
+        const repos = await res.json();
+        if (!Array.isArray(repos) || repos.length === 0) {
+          throw new Error("Daftar repository kosong");
+        }
+
+        const githubProjects = repos.map((repo) => ({
+          name: repo.name,
+          description: repo.description || "",
+          language: repo.language,
+          html_url: repo.html_url
+        }));
+
+        // Selalu sertakan kartu Katalog Produk Interaktif bersama daftar repo GitHub
+        renderProjects([featuredCatalogProject, ...githubProjects]);
+      } catch (err) {
+        // Fallback ke array project lama jika request gagal
+        renderProjects(projects);
+      }
+    }
+
+    loadGithubProjects();
 
     /* =====================================================
        DARK MODE TOGGLE + LOCALSTORAGE
