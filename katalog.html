@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog Produk Rona Beauty</title>
+
+  <!-- Font senada dengan index.html: Plus Jakarta Sans (judul) & Inter (isi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- React 18.3.1 UMD & Babel Standalone 7 dari unpkg -->
+  <script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+
+  <style>
+    :root {
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --primary-soft: #EFF6FF;
+      --primary-soft-text: #1D4ED8;
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --border: #E2E8F0;
+      --danger-bg: #FEE2E2;
+      --danger-text: #B91C1C;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      line-height: 1.25;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    .page-header {
+      margin-bottom: 24px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-bottom: 8px;
+      color: var(--primary);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      color: var(--primary-hover);
+      text-decoration: underline;
+    }
+
+    .page-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .page-subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Grid responsif: 1 kolom di HP, 2 di tablet, 3 di desktop */
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 32px 24px 56px;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+    }
+
+    /* Kartu Produk */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    .card-thumb-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: var(--bg-page);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 12px;
+      background-color: var(--bg-card);
+    }
+
+    .card-thumb-fallback {
+      width: 100%;
+      height: 100%;
+      background-color: var(--primary-soft);
+      color: var(--primary-soft-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-category {
+      display: inline-block;
+      align-self: flex-start;
+      background-color: var(--primary-soft);
+      color: var(--primary-soft-text);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: capitalize;
+      padding: 4px 10px;
+      border-radius: 9999px;
+    }
+
+    .card-title {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-brand {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: -4px;
+    }
+
+    .card-price-wrap {
+      margin-top: auto;
+    }
+
+    .card-price {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .card-price-note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 16px;
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-wa:hover {
+      background-color: var(--primary-hover);
+    }
+
+    /* Tampilan khusus produk dengan stock 0 */
+    .card.out-of-stock .card-thumb {
+      opacity: 0.6;
+    }
+
+    .card-stock-empty {
+      display: inline-block;
+      align-self: flex-start;
+      background-color: var(--danger-bg);
+      color: var(--danger-text);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 9999px;
+    }
+
+    .btn-wa-notify {
+      background-color: var(--bg-card);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-wa-notify:hover {
+      background-color: var(--primary-soft);
+    }
+
+    /* Status Loading & Error */
+    .status-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .status-box.error {
+      border-color: #FECACA;
+    }
+
+    .status-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .status-box.error .status-title {
+      color: var(--danger-text);
+    }
+
+    .status-text {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .btn-retry {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 20px;
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-retry:hover {
+      background-color: var(--primary-hover);
+    }
+
+    /* Skeleton loading sederhana */
+    .skeleton-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .skeleton-box {
+      background-color: var(--border);
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+
+    .skeleton-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+    }
+
+    .skeleton-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .skeleton-line {
+      height: 14px;
+      border-radius: 6px;
+    }
+
+    .skeleton-line.short {
+      width: 35%;
+      height: 20px;
+      border-radius: 9999px;
+    }
+
+    .skeleton-line.medium {
+      width: 80%;
+      height: 18px;
+    }
+
+    .skeleton-line.price {
+      width: 45%;
+      height: 20px;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    /* Kontrol Pencarian & Filter */
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .controls {
+        grid-template-columns: 1fr 220px;
+      }
+    }
+
+    .control-input,
+    .control-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .control-input:focus,
+    .control-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .control-select {
+      text-transform: capitalize;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <!-- Tempat React me-render seluruh aplikasi -->
+  <div id="root"></div>
+
+  <!-- type="text/babel" memberi tahu Babel untuk mengubah JSX menjadi JavaScript biasa -->
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+    const API_URL = "https://dummyjson.com/products/category/beauty";
+    const USD_TO_IDR_RATE = 18000;
+
+    // Komponen kartu untuk menampilkan 1 produk
+    function ProductCard({ product }) {
+      const [imgError, setImgError] = useState(false);
+      const isOutOfStock =
+        typeof product.stock === "number" && product.stock <= 0;
+      const brandLabel =
+        typeof product.brand === "string" && product.brand.trim()
+          ? product.brand.trim()
+          : "Umum";
+
+      const priceInIdr = Math.round(Number(product.price) * USD_TO_IDR_RATE);
+      const formattedPrice = new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0,
+      }).format(priceInIdr);
+
+      const message = isOutOfStock
+        ? `Halo, kabari saya kalau ${product.title} sudah tersedia kembali.`
+        : `Halo, saya mau pesan ${product.title}. Apakah masih tersedia?`;
+      const whatsappUrl = `https://wa.me/6282199874470?text=${encodeURIComponent(message)}`;
+
+      return (
+        <article className={isOutOfStock ? "card out-of-stock" : "card"}>
+          <div className="card-thumb-wrap">
+            {product.thumbnail && !imgError ? (
+              <img
+                className="card-thumb"
+                src={product.thumbnail}
+                alt={product.title}
+                loading="lazy"
+                onError={() => setImgError(true)}
+              />
+            ) : (
+              <div className="card-thumb-fallback">
+                Foto produk belum tersedia
+              </div>
+            )}
+          </div>
+
+          <div className="card-body">
+            <span className="card-category">{product.category}</span>
+            <h2 className="card-title">{product.title}</h2>
+            <p className="card-brand">{brandLabel}</p>
+            <div className="card-price-wrap">
+              <p className="card-price">{formattedPrice}</p>
+              <p className="card-price-note">Harga perkiraan</p>
+            </div>
+            {isOutOfStock && (
+              <span className="card-stock-empty">Stok habis</span>
+            )}
+            <a
+              className={isOutOfStock ? "btn-wa btn-wa-notify" : "btn-wa"}
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {isOutOfStock
+                ? "Kabari saya kalau tersedia"
+                : "Pesan lewat WhatsApp"}
+            </a>
+          </div>
+        </article>
+      );
+    }
+
+    // Komponen utama aplikasi katalog
+    function App() {
+      const [products, setProducts] = useState([]);
+      const [isLoading, setIsLoading] = useState(true);
+      const [error, setError] = useState(null);
+      const [searchQuery, setSearchQuery] = useState("");
+      const [selectedBrand, setSelectedBrand] = useState("all");
+
+      // Fungsi mengambil data dari API
+      async function fetchProducts(signal) {
+        setIsLoading(true);
+        setError(null);
+
+        try {
+          const res = await fetch(API_URL, { signal });
+
+          // fetch tidak otomatis melempar error untuk status 404/500, jadi wajib cek res.ok
+          if (!res.ok) {
+            throw new Error(`Gagal memuat produk (kode status: ${res.status})`);
+          }
+
+          const data = await res.json();
+          // Daftar produk dari DummyJSON berada di dalam properti data.products
+          setProducts(Array.isArray(data.products) ? data.products : []);
+        } catch (err) {
+          // Abaikan error jika request dibatalkan saat komponen ditutup
+          if (err.name !== "AbortError") {
+            setError(err.message || "Terjadi kesalahan saat mengambil data produk.");
+          }
+        } finally {
+          if (!signal || !signal.aborted) {
+            setIsLoading(false);
+          }
+        }
+      }
+
+      // Jalankan fetch sekali saat komponen App pertama kali tampil
+      useEffect(() => {
+        const controller = new AbortController();
+        fetchProducts(controller.signal);
+
+        return () => controller.abort();
+      }, []);
+
+      // Ambil daftar merek unik dari data yang sudah dimuat (aman jika ada produk tanpa merek)
+      const brands = Array.from(
+        new Set(
+          products
+            .map((product) =>
+              typeof product.brand === "string" ? product.brand.trim() : ""
+            )
+            .filter(Boolean)
+        )
+      );
+
+      // Saring produk di sisi client berdasarkan pencarian title dan merek sekaligus
+      const normalizedQuery = searchQuery.trim().toLowerCase();
+      const filteredProducts = products.filter((product) => {
+        const title = typeof product.title === "string" ? product.title : "";
+        const brand =
+          typeof product.brand === "string" ? product.brand.trim() : "";
+        const matchesTitle = title.toLowerCase().includes(normalizedQuery);
+        const matchesBrand =
+          selectedBrand === "all" || brand === selectedBrand;
+
+        return matchesTitle && matchesBrand;
+      });
+
+      return (
+        <main className="container">
+          <header className="page-header">
+            <a className="back-link" href="../cv-landing-page/index.html">
+              ← Kembali ke Portofolio
+            </a>
+            <h1 className="page-title">Katalog Rona Beauty</h1>
+            <p className="page-subtitle">
+              Pilih produk favoritmu di Rona Beauty dengan cepat dan praktis tanpa harus menunggu kiriman foto satu per satu.
+            </p>
+          </header>
+
+          {/* 1. Tampilan saat sedang memuat */}
+          {isLoading && (
+            <section aria-label="Memuat produk">
+              <p className="status-text">Sebentar ya, sedang menyiapkan daftar produk...</p>
+              <div className="product-grid">
+                {[1, 2, 3, 4, 5, 6].map((item) => (
+                  <div className="skeleton-card" key={item}>
+                    <div className="skeleton-box skeleton-thumb"></div>
+                    <div className="skeleton-body">
+                      <div className="skeleton-box skeleton-line short"></div>
+                      <div className="skeleton-box skeleton-line medium"></div>
+                      <div className="skeleton-box skeleton-line price"></div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* 2. Tampilan saat terjadi error */}
+          {!isLoading && error && (
+            <section className="status-box error" role="alert">
+              <h2 className="status-title">Daftar produk belum berhasil dimuat</h2>
+              <p className="status-text">{error}</p>
+              <button
+                type="button"
+                className="btn-retry"
+                onClick={() => fetchProducts()}
+              >
+                Coba Muat Ulang
+              </button>
+            </section>
+          )}
+
+          {/* 3. Tampilan daftar kartu produk jika berhasil dimuat */}
+          {!isLoading && !error && (
+            <>
+              <div className="controls">
+                <input
+                  type="search"
+                  className="control-input"
+                  placeholder="Cari nama produk..."
+                  aria-label="Cari produk berdasarkan judul"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
+
+                <select
+                  className="control-select"
+                  aria-label="Filter berdasarkan merek"
+                  value={selectedBrand}
+                  onChange={(e) => setSelectedBrand(e.target.value)}
+                >
+                  <option value="all">Semua Merek</option>
+                  {brands.map((brand) => (
+                    <option key={brand} value={brand}>
+                      {brand}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {filteredProducts.length === 0 ? (
+                <section className="status-box" role="status">
+                  <p className="status-title">Produk tidak ditemukan</p>
+                </section>
+              ) : (
+                <section className="product-grid" aria-label="Daftar produk">
+                  {filteredProducts.map((product) => (
+                    <ProductCard key={product.id} product={product} />
+                  ))}
+                </section>
+              )}
+            </>
+          )}
+        </main>
+      );
+    }
+
+    // Pasang komponen App ke elemen #root menggunakan API React 18
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>
